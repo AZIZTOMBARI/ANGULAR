@@ -2,6 +2,13 @@
   padding: 2.5rem 0 4rem;
 }
 
+.add-conference-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
 .section-heading {
   display: flex;
   align-items: end;

@@ -1,20 +1,35 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { ConferenceService } from './conference.service';
 
+export interface Booking {
+  conferenceId: number;
+  name: string;
+  email: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class BookingService {
   private readonly conferenceService = inject(ConferenceService);
-  private readonly bookingConferenceIdsState = signal<number[]>([]);
+  private readonly bookingsState = signal<Booking[]>([]);
 
-  readonly bookingConferenceIds = this.bookingConferenceIdsState.asReadonly();
-  readonly bookingCount = computed(() => this.bookingConferenceIds().length);
+  readonly bookings = this.bookingsState.asReadonly();
+  readonly bookingConferenceIds = computed(() =>
+    this.bookings().map((booking) => booking.conferenceId),
+  );
+  readonly bookingCount = computed(() => this.bookings().length);
 
-  reserve(conferenceId: number): boolean {
+  reserve(conferenceId: number, attendee: Pick<Booking, 'name' | 'email'>): boolean {
+    const name = attendee.name.trim();
+    const email = attendee.email.trim();
+    if (!name || !email) {
+      return false;
+    }
+
     if (!this.conferenceService.addParticipant(conferenceId)) {
       return false;
     }
 
-    this.bookingConferenceIdsState.update((ids) => [...ids, conferenceId]);
+    this.bookingsState.update((bookings) => [...bookings, { conferenceId, name, email }]);
     return true;
   }
 }

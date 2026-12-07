@@ -13,6 +13,13 @@ export const routes: Routes = [
         (component) => component.ConferenceList,
       ),
     children: [
+        {
+          path: 'nouvelle',
+          loadComponent: () =>
+            import('./Components/conference-create/conference-create').then(
+              (component) => component.ConferenceCreate,
+            ),
+        },
       {
         path: 'inscription/:id',
         loadComponent: () =>

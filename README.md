@@ -18,7 +18,7 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 ## Navigation
 
-Le shell conserve l'entête, la barre de navigation et le pied de page, tandis que le `RouterOutlet` principal affiche la page sélectionnée. `/` redirige vers `/conferences`; les routes paramétrées `/conferences/:id` et `/inscription/:id` affichent les détails et l'inscription d'une conférence. L'inscription est aussi disponible dans le `RouterOutlet` enfant de la liste via `/conferences/inscription/:id`. `withComponentInputBinding()` transmet les paramètres aux inputs Signals. Une réservation valide redirige vers `/confirmation/:id`; les URL inconnues affichent une page 404.
+Le shell conserve l'entête, la barre de navigation et le pied de page, tandis que le `RouterOutlet` principal affiche la page sélectionnée. `/` redirige vers `/conferences`; les routes paramétrées `/conferences/:id` et `/inscription/:id` affichent les détails et le formulaire d'inscription d'une conférence. L'inscription est aussi disponible dans le `RouterOutlet` enfant de la liste via `/conferences/inscription/:id`. `withComponentInputBinding()` transmet les paramètres aux inputs Signals. Les formulaires Reactive Forms valident l'inscription (nom et e-mail) et la création de conférence (titre unique, catégorie, lieu, date future et capacité entière positive). Une réservation valide enregistre le participant et redirige vers `/conferences`; une conférence nouvellement créée est ajoutée au catalogue partagé et apparaît dans la liste. Les URL inconnues affichent une page 404.
 
 ## Code scaffolding
 

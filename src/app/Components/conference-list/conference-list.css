@@ -132,6 +132,10 @@ flex-wrap: wrap;
 align-items: center;
 gap: 0.5rem;
 }
+.conf-header .btn {
+display: inline-block;
+margin-top: 0.75rem;
+}
 .btn-register {
 background: #15803d;
 }

@@ -25,7 +25,10 @@ describe('Navbar', () => {
   });
 
   it('updates the displayed reservation count when a booking is made', () => {
-    TestBed.inject(BookingService).reserve(1);
+    TestBed.inject(BookingService).reserve(1, {
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+    });
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Réservations : 1');
@@ -34,7 +37,9 @@ describe('Navbar', () => {
   it('does not count a booking for a full conference', () => {
     const bookingService = TestBed.inject(BookingService);
 
-    expect(bookingService.reserve(3)).toBe(false);
+    expect(
+      bookingService.reserve(3, { name: 'Ada Lovelace', email: 'ada@example.com' }),
+    ).toBe(false);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Réservations : 0');

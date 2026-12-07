@@ -19,6 +19,9 @@
   @if (filteredConferences().length === 0) {
     <p class="empty-state">Aucune conférence ne correspond à votre recherche.</p>
   } @else {
+    <a class="add-conference-link" routerLink="/conferences/nouvelle">
+      Ajouter une conférence
+    </a>
     <div class="conference-grid">
       @for (conference of filteredConferences(); track conference.id) {
         <article class="conference-card">
@@ -38,6 +41,7 @@
             </span>
           </div>
           <h3>{{ conference.title | uppercase }}</h3>
+          <p><strong>Catégorie :</strong> {{ conference.category }}</p>
           <p>{{ conference.description }}</p>
           <p class="place">{{ conference.place }}</p>
           <button

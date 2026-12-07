@@ -5,6 +5,7 @@
       <div>
         <h2>Liste des conférences à venir</h2>
         <p class="hint">Consultez les détails ou choisissez un mode d'inscription.</p>
+        <a class="btn btn-register" routerLink="nouvelle">Ajouter une conférence</a>
       </div>
     </div>
 
@@ -24,6 +25,7 @@
         @for (conference of filteredConferences(); track conference.id) {
           <article class="conf-card">
             <h3>{{ conference.title | uppercase }}</h3>
+            <p><strong>Catégorie :</strong> {{ conference.category }}</p>
             <p><strong>Date :</strong> {{ conference.date | date: 'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conference.place }}</p>
             <p>
