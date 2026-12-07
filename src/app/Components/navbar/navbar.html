@@ -1,6 +1,7 @@
 <nav aria-label="Navigation principale">
-  <a href="#conferences">Conférences</a>
-  <a href="#profil">Profil</a>
-  <a href="#amis">Amis</a>
-  <a href="#notifications">Notifications</a>
+  <a routerLink="/conferences" routerLinkActive="active" ariaCurrentWhenActive="page">Conférences</a>
+  <span aria-live="polite">Réservations : {{ bookingCount() }}</span>
+  <a routerLink="/profil" routerLinkActive="active" ariaCurrentWhenActive="page">Profil</a>
+  <a routerLink="/amis" routerLinkActive="active" ariaCurrentWhenActive="page">Amis</a>
+  <a routerLink="/notifications" routerLinkActive="active" ariaCurrentWhenActive="page">Notifications</a>
 </nav>

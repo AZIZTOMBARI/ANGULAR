@@ -12,6 +12,14 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Architecture des conférences
+
+`ConferenceService` centralise le catalogue, le filtrage par titre et la mise à jour réactive des participants. `BookingService` gère les inscriptions et expose leur nombre sous forme de signal calculé. Les deux services utilisent `providedIn: 'root'` : la liste et la barre de navigation partagent ainsi les mêmes instances, sans instanciation manuelle ni état dupliqué. Les composants conservent uniquement l'affichage et les interactions utilisateur.
+
+## Navigation
+
+Le shell conserve l'entête, la barre de navigation et le pied de page, tandis que le `RouterOutlet` principal affiche la page sélectionnée. `/` redirige vers `/conferences`; les routes paramétrées `/conferences/:id` et `/inscription/:id` affichent les détails et l'inscription d'une conférence. L'inscription est aussi disponible dans le `RouterOutlet` enfant de la liste via `/conferences/inscription/:id`. `withComponentInputBinding()` transmet les paramètres aux inputs Signals. Une réservation valide redirige vers `/confirmation/:id`; les URL inconnues affichent une page 404.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

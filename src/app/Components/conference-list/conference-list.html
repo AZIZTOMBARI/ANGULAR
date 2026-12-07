@@ -4,31 +4,25 @@
       <div class="section-icon">#</div>
       <div>
         <h2>Liste des conférences à venir</h2>
-        <p class="hint">Cliquez sur une conférence pour afficher ses détails.</p>
+        <p class="hint">Consultez les détails ou choisissez un mode d'inscription.</p>
       </div>
     </div>
 
     <input
       class="search"
       type="search"
-      [(ngModel)]="searchTerm"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event)"
       placeholder="Taper le titre de la conférence"
       aria-label="Rechercher une conférence"
     />
 
-    @if (filteredConferences.length === 0) {
+    @if (filteredConferences().length === 0) {
       <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
     } @else {
       <div class="grid">
-        @for (conference of filteredConferences; track conference.id) {
-          <article
-            class="conf-card"
-            role="button"
-            tabindex="0"
-            (click)="selectConference(conference)"
-            (keydown.enter)="selectConference(conference)"
-            (keydown.space)="selectConference(conference); $event.preventDefault()"
-          >
+        @for (conference of filteredConferences(); track conference.id) {
+          <article class="conf-card">
             <h3>{{ conference.title | uppercase }}</h3>
             <p><strong>Date :</strong> {{ conference.date | date: 'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conference.place }}</p>
@@ -39,18 +33,19 @@
             <p class="details">{{ conference.description }}</p>
             <p class="details">Participants : {{ conference.nbParticipants }}</p>
 
-            <button
-              type="button"
-              class="btn"
-              [ngClass]="getAvailabilityClass(conference)"
-              [disabled]="getRemainingPlaces(conference) === 0"
-              (click)="register(conference); $event.stopPropagation()"
-            >
-              {{ getRemainingPlaces(conference) === 0 ? 'Complet' : "S'inscrire" }}
-            </button>
+            <div class="route-actions">
+              <a class="btn btn-register" [routerLink]="['/inscription', conference.id]">
+                S'inscrire
+              </a>
+              <a class="btn btn-nested" [routerLink]="['inscription', conference.id]">
+                S'inscrire ici
+              </a>
+              <a class="details-link" [routerLink]="[conference.id]">Détails</a>
+            </div>
           </article>
         }
       </div>
     }
+    <router-outlet></router-outlet>
   </div>
 </section>
